@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8ef">
+  <title>A Birthday Surprise</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #332b36;
+      --muted: #716674;
+      --paper: #fffdf9;
+      --peach: #f7b69a;
+      --pink: #f5d6d2;
+      --lilac: #ded8f3;
+      --yellow: #f8df9b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 10% 12%, #f9e3d8 0, transparent 26rem),
+        radial-gradient(ellipse at 92% 78%, #e6e1f4 0, transparent 27rem),
+        #fff8ef;
+      color: var(--ink);
+      font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+    }
+
+    main {
+      width: min(920px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 64px 0 48px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(36px, 8vw, 76px) 24px;
+      border: 1px solid #ffffffc9;
+      border-radius: 32px;
+      background: #fffdf9e8;
+      box-shadow: 0 20px 60px #58435c12;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3rem, 11vw, 6.6rem);
+      font-weight: 500;
+      letter-spacing: -.065em;
+      line-height: .98;
+    }
+
+    h1 span { color: #be725e; }
+
+    .intro {
+      max-width: 470px;
+      margin: 22px auto 28px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.7;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 22px;
+      background: var(--ink);
+      color: white;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 650;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px #332b3630;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #be725e;
+      outline-offset: 4px;
+    }
+
+    .note {
+      max-width: 570px;
+      margin: 26px auto 0;
+      padding: 22px 24px;
+      border-radius: 20px;
+      background: #f9eee8;
+      color: #554653;
+      line-height: 1.75;
+      text-align: left;
+    }
+
+    [hidden] { display: none !important; }
+
+    .sparkle {
+      position: absolute;
+      color: #c78855;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+    }
+
+    .sparkle.one { top: 16%; left: 9%; transform: rotate(-14deg); }
+    .sparkle.two { top: 28%; right: 10%; color: #b390c7; transform: rotate(12deg); }
+    .sparkle.three { bottom: 12%; left: 16%; color: #d99786; font-size: 1.5rem; }
+
+    section { margin-top: 66px; }
+
+    .section-heading {
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: 500;
+      letter-spacing: -.04em;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .memories {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .memory {
+      display: grid;
+      min-height: 230px;
+      place-items: center;
+      padding: 24px;
+      border: 1px dashed #9d8b9b80;
+      border-radius: 24px;
+      color: #655765;
+      text-align: center;
+    }
+
+    .memory:nth-child(3n + 1) { background: #f9e6dc; }
+    .memory:nth-child(3n + 2) { background: #eeeaf8; }
+    .memory:nth-child(3n) { background: #f8edca; }
+
+    .memory span {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 2rem;
+    }
+
+    .memory p {
+      max-width: 180px;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    footer {
+      padding-top: 46px;
+      color: var(--muted);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.1rem;
+      text-align: center;
+    }
+
+    .confetti {
+      position: fixed;
+      z-index: 2;
+      top: -20px;
+      pointer-events: none;
+      animation: fall 2.6s ease-in forwards;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(620deg); opacity: 0; }
+    }
+
+    @media (max-width: 650px) {
+      main { padding-top: 24px; }
+      .hero { border-radius: 24px; }
+      .sparkle.one { left: 5%; }
+      .sparkle.two { right: 5%; }
+      .memories { grid-template-columns: 1fr; }
+      .memory { min-height: 190px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <span class="sparkle one" aria-hidden="true">✦</span>
+      <span class="sparkle two" aria-hidden="true">✧</span>
+      <span class="sparkle three" aria-hidden="true">✦</span>
+      <p class="eyebrow">A little celebration for you</p>
+      <h1>Happy<br><span>Birthday!</span></h1>
+      <p class="intro">A tiny corner of the internet, made just to celebrate you and all the good memories we've made.</p>
+      <button id="open-note" type="button" aria-expanded="false" aria-controls="birthday-note">
+        Open your birthday note
+      </button>
+      <div class="note" id="birthday-note" hidden>
+        <p>Wishing you a day full of your favorite things, your favorite people, and at least one excellent cake. I'm so grateful for all our laughs and adventures. Here's to many more of them. Have the best birthday!</p>
+        <p>Lots of love,<br><strong>Your friend</strong></p>
+      </div>
+    </header>
+
+    <section aria-labelledby="memories-title">
+      <div class="section-heading">
+        <h2 id="memories-title">A few favorite memories</h2>
+        <p>Our best moments deserve a little wall of their own.</p>
+      </div>
+      <div class="memories">
+        <div class="memory"><div><span aria-hidden="true">📷</span><p>Add a favorite photo of you two</p></div></div>
+        <div class="memory"><div><span aria-hidden="true">🌞</span><p>Add a photo from a fun day together</p></div></div>
+        <div class="memory"><div><span aria-hidden="true">🎉</span><p>Add one that always makes you smile</p></div></div>
+      </div>
+    </section>
+
+    <footer>Made with love, just for your birthday ✨</footer>
+  </main>
+
+  <script>
+    const noteButton = document.querySelector("#open-note");
+    const note = document.querySelector("#birthday-note");
+    const colors = ["#f5b69a", "#ded8f3", "#f8df9b", "#d9a8b2", "#a9c5b7"];
+
+    noteButton.addEventListener("click", () => {
+      const isOpening = note.hidden;
+      note.hidden = !isOpening;
+      noteButton.setAttribute("aria-expanded", String(isOpening));
+      noteButton.textContent = isOpening ? "A little more birthday magic" : "Open your birthday note";
+
+      if (isOpening && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        for (let i = 0; i < 36; i += 1) {
+          const piece = document.createElement("span");
+          piece.className = "confetti";
+          piece.setAttribute("aria-hidden", "true");
+          piece.textContent = ["✦", "●", "♥"][i % 3];
+          piece.style.left = `${Math.random() * 100}vw`;
+          piece.style.color = colors[i % colors.length];
+          piece.style.fontSize = `${10 + Math.random() * 12}px`;
+          piece.style.animationDelay = `${Math.random() * 0.7}s`;
+          document.body.append(piece);
+          piece.addEventListener("animationend", () => piece.remove(), { once: true });
+        }
+      }
+    });
+  </script>
+</body>
+</html>
